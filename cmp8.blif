@@ -1,0 +1,270 @@
+.model cmp8
+.inputs a7 a6 a5 a4 a3 a2 a1 a0 b7 b6 b5 b4 b3 b2 b1 b0
+.outputs gt eq lt
+.names a0 n1_na0
+0 1
+.names b0 n2_nb0
+0 1
+.names a0 n2_nb0 n3_tg0
+00 1
+01 1
+10 1
+.names n3_tg0 g0
+0 1
+.names n1_na0 b0 n4_tl0
+00 1
+01 1
+10 1
+.names n4_tl0 n5_l0
+0 1
+.names g0 n6_ng0
+0 1
+.names n5_l0 n7_nl0
+0 1
+.names n6_ng0 n7_nl0 e0
+11 1
+.names a1 n8_na1
+0 1
+.names b1 n9_nb1
+0 1
+.names a1 n9_nb1 n10_tg1
+00 1
+01 1
+10 1
+.names n10_tg1 g1
+0 1
+.names n8_na1 b1 n11_tl1
+00 1
+01 1
+10 1
+.names n11_tl1 n12_l1
+0 1
+.names g1 n13_ng1
+0 1
+.names n12_l1 n14_nl1
+0 1
+.names n13_ng1 n14_nl1 e1
+11 1
+.names a2 n15_na2
+0 1
+.names b2 n16_nb2
+0 1
+.names a2 n16_nb2 n17_tg2
+00 1
+01 1
+10 1
+.names n17_tg2 g2
+0 1
+.names n15_na2 b2 n18_tl2
+00 1
+01 1
+10 1
+.names n18_tl2 n19_l2
+0 1
+.names g2 n20_ng2
+0 1
+.names n19_l2 n21_nl2
+0 1
+.names n20_ng2 n21_nl2 e2
+11 1
+.names a3 n22_na3
+0 1
+.names b3 n23_nb3
+0 1
+.names a3 n23_nb3 n24_tg3
+00 1
+01 1
+10 1
+.names n24_tg3 g3
+0 1
+.names n22_na3 b3 n25_tl3
+00 1
+01 1
+10 1
+.names n25_tl3 n26_l3
+0 1
+.names g3 n27_ng3
+0 1
+.names n26_l3 n28_nl3
+0 1
+.names n27_ng3 n28_nl3 e3
+11 1
+.names a4 n29_na4
+0 1
+.names b4 n30_nb4
+0 1
+.names a4 n30_nb4 n31_tg4
+00 1
+01 1
+10 1
+.names n31_tg4 g4
+0 1
+.names n29_na4 b4 n32_tl4
+00 1
+01 1
+10 1
+.names n32_tl4 n33_l4
+0 1
+.names g4 n34_ng4
+0 1
+.names n33_l4 n35_nl4
+0 1
+.names n34_ng4 n35_nl4 e4
+11 1
+.names a5 n36_na5
+0 1
+.names b5 n37_nb5
+0 1
+.names a5 n37_nb5 n38_tg5
+00 1
+01 1
+10 1
+.names n38_tg5 g5
+0 1
+.names n36_na5 b5 n39_tl5
+00 1
+01 1
+10 1
+.names n39_tl5 n40_l5
+0 1
+.names g5 n41_ng5
+0 1
+.names n40_l5 n42_nl5
+0 1
+.names n41_ng5 n42_nl5 e5
+11 1
+.names a6 n43_na6
+0 1
+.names b6 n44_nb6
+0 1
+.names a6 n44_nb6 n45_tg6
+00 1
+01 1
+10 1
+.names n45_tg6 g6
+0 1
+.names n43_na6 b6 n46_tl6
+00 1
+01 1
+10 1
+.names n46_tl6 n47_l6
+0 1
+.names g6 n48_ng6
+0 1
+.names n47_l6 n49_nl6
+0 1
+.names n48_ng6 n49_nl6 e6
+11 1
+.names a7 n50_na7
+0 1
+.names b7 n51_nb7
+0 1
+.names a7 n51_nb7 n52_tg7
+00 1
+01 1
+10 1
+.names n52_tg7 g7
+0 1
+.names n50_na7 b7 n53_tl7
+00 1
+01 1
+10 1
+.names n53_tl7 n54_l7
+0 1
+.names g7 n55_ng7
+0 1
+.names n54_l7 n56_nl7
+0 1
+.names n55_ng7 n56_nl7 e7
+11 1
+.names e7 e6 n57_p6
+11 1
+.names n57_p6 e5 n58_p5
+11 1
+.names n58_p5 e4 n59_p4
+11 1
+.names n59_p4 e3 n60_p3
+11 1
+.names n60_p3 e2 n61_p2
+11 1
+.names n61_p2 e1 n62_p1
+11 1
+.names n62_p1 e0 eq
+11 1
+.names e7 g6 n63_t6
+11 1
+.names n57_p6 g5 n64_t5
+11 1
+.names n58_p5 g4 n65_t4
+11 1
+.names n59_p4 g3 n66_t3
+11 1
+.names n60_p3 g2 n67_t2
+11 1
+.names n61_p2 g1 n68_t1
+11 1
+.names n62_p1 g0 n69_t0
+11 1
+.names g7 n70_or_na
+0 1
+.names n63_t6 n70_or_nb
+0 1
+.names n70_or_na n70_or_nb n70_or
+00 1
+01 1
+10 1
+.names n70_or n71_or_na
+0 1
+.names n64_t5 n71_or_nb
+0 1
+.names n71_or_na n71_or_nb n71_or
+00 1
+01 1
+10 1
+.names n71_or n72_or_na
+0 1
+.names n65_t4 n72_or_nb
+0 1
+.names n72_or_na n72_or_nb n72_or
+00 1
+01 1
+10 1
+.names n72_or n73_or_na
+0 1
+.names n66_t3 n73_or_nb
+0 1
+.names n73_or_na n73_or_nb n73_or
+00 1
+01 1
+10 1
+.names n73_or n74_or_na
+0 1
+.names n67_t2 n74_or_nb
+0 1
+.names n74_or_na n74_or_nb n74_or
+00 1
+01 1
+10 1
+.names n74_or n75_or_na
+0 1
+.names n68_t1 n75_or_nb
+0 1
+.names n75_or_na n75_or_nb n75_or
+00 1
+01 1
+10 1
+.names n75_or gt_na
+0 1
+.names n69_t0 gt_nb
+0 1
+.names gt_na gt_nb gt
+00 1
+01 1
+10 1
+.names gt n76_ngt
+0 1
+.names eq n77_neq
+0 1
+.names n76_ngt n77_neq lt
+11 1
+.end
