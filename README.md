@@ -4,7 +4,7 @@
 TapeOut protocol (X Layer). A poster locks OKB in an escrow contract for a circuit
 task (e.g. an 8-bit comparator, a vending-machine controller, a CRC checker).
 A designer tapes the circuit out on an existing TapeOut processor, submits the
-circuit's (processor index, #ID), and the contract **verifies on-chain** that the
+circuit's (processor index, circuit ID), and the contract **verifies on-chain** that the
 circuit exists and belongs to the submitter — then pays automatically:
 **95% to the designer, 5% platform fee**. Unclaimed bounties refund in full after
 the deadline. Circuit-as-deliverable, proof-as-settlement: no screenshots, no disputes.
@@ -42,9 +42,17 @@ test/                   Contract suite (8) + journey & unit suite (4)
 
 Key facts: X Layer chainId **196** · TapeOut factory
 `0x1f09daefa827f02cbb40967cc91b259763760761` · specHash = SHA-256 of the
-off-chain spec document · TapeOut is **not deployed on any testnet**, so all
-write-side verification is local (Ganache + interface-identical mocks) and all
-mainnet interaction so far is **read-only**.
+off-chain spec document · TapeOut is **not deployed on any testnet**, so the
+bounty loop (post / claim / refund / cancel) is verified locally
+(Ganache + interface-identical mocks), while the escrow deployment and the
+demo tape-out below are real X Layer mainnet transactions.
+
+**Live on mainnet (2026-12-05)** · Escrow contract:
+`0x1104969465cfEe9d874aCd997D4a4B3E78986dab` (factory / feeRecipient /
+FEE_BPS = 500 verified on-chain) · Demo circuit: 8-bit comparator (cmp8,
+484 NAND gates) taped out on processor **#419 Lingxi**, circuit ID
+**26.2.419**, owned by the project wallet · App:
+https://zhanghaozhi001.github.io/chipjobs/tapekit-site/
 
 ## Run it / 跑起来
 
@@ -61,11 +69,10 @@ node scripts/build-deweb.js    # M3: self-contained DeWEB bundle -> dist-deweb/
 
 ## Status / 状态
 
-M1–M3 complete locally (see M1-REPORT.md / M2-REPORT.md / M3-REPORT.md).
-Remaining steps need the project owner's wallet and are listed in
-SUBMISSION-PACKAGE.md: deploy the escrow to X Layer mainnet (OKB gas), tape out
-one original demo circuit on tapeout.net, publish the DeWEB bundle on-chain,
-then submit the TapeOut Accelerate form before **2026-12-07 23:59 UTC**.
+M1–M4 complete. Escrow deployed to X Layer mainnet and demo circuit taped out
+(2026-12-05, see "Live on mainnet" above). Remaining: publish the DeWEB bundle
+on-chain (optional), record the ≤3 min demo video, and submit the TapeOut
+Accelerate form before **2026-12-07 23:59 UTC**.
 
 ## License
 

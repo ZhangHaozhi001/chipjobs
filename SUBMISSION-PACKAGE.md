@@ -20,7 +20,7 @@ built on the TapeOut protocol on X Layer. A poster locks a native-token (OKB)
 reward in the ChipJobs escrow contract for a concrete circuit task — an 8-bit
 comparator, a vending-machine controller, a CRC checker. A designer tapes the
 circuit out on an existing TapeOut processor and submits the circuit's
-(processor index, #ID). The escrow contract then verifies **on-chain** — via
+(processor index, circuit ID). The escrow contract then verifies **on-chain** — via
 the TapeOut factory (`cpuAt`) and the processor's ERC-721 (`ownerOf`) — that
 the circuit exists and belongs to the submitter, and pays out automatically:
 **95% to the designer, 5% platform fee**. If no valid circuit arrives before
@@ -75,9 +75,9 @@ until deployment).
 |---|---|
 | Website / app (https) | https://zhanghaozhi001.github.io/chipjobs/tapekit-site/ (GitHub Pages, live 2026-11-18; site root https://zhanghaozhi001.github.io/chipjobs/ redirects here) |
 | DeWEB (tape://) | ⟦USER: tape:// name after publishing the bundle on-chain⟧ |
-| Escrow contract (X Layer mainnet) | ⟦USER: address after deployment — deploy `ChipJobsEscrow(factory=0x1f09daefa827f02cbb40967cc91b259763760761, feeRecipient=<owner wallet>)` from `artifacts/ChipJobsEscrow.json`⟧ |
-| Demo circuit | ⟦USER: processor index + circuit #ID after the tape-out session⟧ |
-| Code repository | https://github.com/ZhangHaozhi001/chipjobs (public, pushed 2026-11-18) |
+| Escrow contract (X Layer mainnet) | `0x1104969465cfEe9d874aCd997D4a4B3E78986dab` (deployed 2026-12-05 by owner wallet `0x333333386231bad0d5c1819205adeaf3c62df7da`; on-chain verified: factory / feeRecipient / FEE_BPS=500 — see RECHECK round 4; live board: https://zhanghaozhi001.github.io/chipjobs/tapekit-site/?escrow=0x1104969465cfEe9d874aCd997D4a4B3E78986dab) |
+| Demo circuit | TapeOut (X Layer): CPU #419 Lingxi (0xf70d324da8c1c4cb0de3ff147e53e7e9db543c4e), circuit ID **26.2.419** — 8-bit comparator cmp8, 484 NAND gates, taped out 2026-12-05 |
+| Code repository | https://github.com/ZhangHaozhi001/chipjobs (public, first pushed 2026-11-18, latest push 2026-12-05) |
 | Demo video (≤3 min) | ⟦USER: upload URL — script below⟧ |
 
 ## 5. Demo video script (≤3:00, shoot after deployment + tape-out)
@@ -101,7 +101,9 @@ tape:// 版亮相 → 超时全额退款收尾。
 - Local demo: post 10 → claim pays 9.5 + 0.5 fee; expired bounty refunds 3.0 in
   full; cancel works; escrow residual 0 (`npm run demo:local`,
   `node scripts/demo-journey.js`).
-- Mainnet read-only proof (dual-RPC consensus): `cpuCount = 427`,
+- Mainnet read-only proof (dual-RPC consensus): `cpuCount = 427`
+  (measured 2026-11-18; live counter — re-measured 435 on 2026-11-20 and
+  **485 on 2026-12-05**, both public RPCs agreeing; see RECHECK.md),
   `cpuAt(0) = 0x839bdd6fa7a66416a609a735e11de5411b98574e`, processor 0 name
   "OnlyTestXLayer" (`npm run demo:mainnet-read`) — matches the validation
   report's independent measurements.
@@ -110,16 +112,22 @@ tape:// 版亮相 → 超时全额退款收尾。
 
 ## 7. Owner-only checklist / 只有用户能做的步骤（攒齐版）
 
-1. **X Layer wallet** — prepare a wallet on X Layer (chainId 196) with a small
-   amount of OKB for gas + the first demo bounty (suggested: deploy gas + 1 OKB bounty).
-2. **Deploy the escrow** — deploy `ChipJobsEscrow` (artifact in repo) with
-   factory `0x1f09daefa827f02cbb40967cc91b259763760761` and your wallet as
-   feeRecipient; send us the address, we wire it into the site (`?escrow=` /
-   config) and re-verify the live board.
-3. **Tape out the demo circuit** — one session on tapeout.net: pick an existing
-   processor (e.g. #0), tape out the sample bounty circuit (an 8-bit comparator),
-   note (processor index, circuit #ID). May cost a small amount of components/OKB —
-   check the page price first.
+1. **X Layer wallet** — ✅ balance already sufficient (verified 2026-12-05, see
+   RECHECK.md): the owner wallet held 0.014883284 OKB on X Layer (chainId 196)
+   before deployment; after deployment + tape-out it holds **0.004424619617 OKB**
+   (re-read 2026-12-05, RECHECK round 8) — still ample for any remaining gas.
+   The full demo loop needs only a 0.01 OKB bounty (fully recovered on self-claim:
+   95% as solver + 5% as fee recipient, both are the owner) plus ≈0.00004 OKB
+   total gas. **Do NOT top up 1 OKB (≈$73) — that earlier suggestion was a
+   ~100× overestimate.**
+2. **Deploy the escrow** — ✅ **DONE 2026-12-05**: `ChipJobsEscrow` deployed at
+   `0x1104969465cfEe9d874aCd997D4a4B3E78986dab` (factory
+   `0x1f09daefa827f02cbb40967cc91b259763760761`, feeRecipient = owner wallet);
+   wired into the site via `?escrow=` and re-verified on-chain (RECHECK rounds 4 & 8).
+3. **Tape out the demo circuit** — ✅ **DONE 2026-12-05**: 8-bit comparator
+   (cmp8, 484 NAND) taped out on processor **#419 Lingxi**; circuit ID
+   **26.2.419**, owned by the owner wallet (on-chain `ownerOf(26)` verified,
+   RECHECK round 8).
 4. **Publish the DeWEB site** — upload the `dist-deweb/` bundle files to a
    circuit container / SiteRegistry via TapeKit (wallet-signed), note the tape:// name.
 5. ~~**Host the https site**~~ ✅ **DONE 2026-11-18** — `src/` tree published
