@@ -1,6 +1,7 @@
 # ChipJobs — TapeOut Accelerate Submission Package / 提交包
 
 **Deadline: 2026-12-07 23:59 UTC (= 12-08 07:59 CST), provisional. Internal deadline: submit by 12-05.**
+**Status: ✅ SUBMITTED 2026-12-05 19:50 CST** — official Google Form "OKX X Layer TapeOut Accelerate: Tapeout Registration" submitted under 022888@gmail.com; confirmation page showed 「您的回复已记录」; no receipt number issued by the form. See RECHECK round 10.
 Everything below is copy-paste ready for the official submission form.
 Fields marked ⟦USER⟧ can only be completed with the owner's wallet/session —
 see the checklist at the bottom. The form itself is submitted by the owner
@@ -133,7 +134,8 @@ tape:// 版亮相 → 超时全额退款收尾。
 5. ~~**Host the https site**~~ ✅ **DONE 2026-11-18** — `src/` tree published
    via GitHub Pages (gh-pages branch): https://zhanghaozhi001.github.io/chipjobs/tapekit-site/
 6. **Record the video** — follow §5 (≤3 min), upload (e.g. YouTube unlisted).
-7. **Push the repo public + submit the form** — ✅ repo push DONE 2026-11-18
-   (https://github.com/ZhangHaozhi001/chipjobs, public); remaining: paste §2–§4 into the official form and submit **by 12-05**
-   (official deadline 12-07 23:59 UTC, provisional). The submit click is yours.
+7. **Push the repo public + submit the form** — ✅ **DONE 2026-12-05**: repo public since 2026-11-18
+   (https://github.com/ZhangHaozhi001/chipjobs); official form submitted
+   2026-12-05 19:50 CST under 022888@gmail.com, confirmation 「您的回复已记录」,
+   all 13 fields verified against the pre-submit read-back (RECHECK round 10).
 8. *(Only if shortlisted)* Offline Demo Day attendance — decide when announced.

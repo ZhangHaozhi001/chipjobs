@@ -390,3 +390,10 @@ circuit 行与录演示视频。
 - 视频已上传：号主本人于 2026-12-05 将 demo-video.mp4 上传 YouTube，正式链接 https://youtu.be/G4kxDNsNdH8（已去掉分享参数 si 的干净版）。
 - 链接核验：经出口代理 curl -m 120 打开该链接，HTTP 200，页面标题实测为「ChipJobs — Circuit-Design Bounties on TapeOut, Settled by On-Chain Proof - YouTube」，与预期标题一字不差；未登录状态可打开，公开访问成立。
 - 本轮改动：SUBMISSION-PACKAGE.md §4 视频行占位回填为上述链接（附核验注记）；本 RECHECK 第 9 轮。其余文件未动；官方表单尚未提交（仍待号主 Google 登录逐字段终核后粘贴提交）。
+
+## 第 10 轮（2026-12-05 19:50，官方表单正式提交——TapeOut 线完结）
+
+- 提交完成：官方 Google 表单「OKX X Layer TapeOut Accelerate: Tapeout Registration」已于 **2026-12-05 19:50 CST** 用号主 Google 账号 **022888@gmail.com** 正式提交，确认页显示 **「您的回复已记录」**，无报错；表单不提供回执编号（无 submission id）。官方截止 2026-12-07 23:59 UTC，提前约 2 天交件。
+- 字段终核（13 项，与提交前逐项回读一致）：Full Name = Zhang Haozhi / Nationality = China / Project name = ChipJobs / Logo = logo-256.png（256×256，已上传成功）/ Telegram handle = @ZhangHaozhi / Project X Account = @0xMogul / Team contact email = 022888@gmail.com / Team size = 1 / 团队背景长文本（完整，无截断）/ 电梯介绍长文本（完整，无截断）/ GitHub = https://github.com/ZhangHaozhi001/chipjobs / Demo Video = https://youtu.be/G4kxDNsNdH8 / Website = https://zhanghaozhi001.github.io/chipjobs/tapekit-site/ 。
+- 用户在提交前问「检查了吗，别有纰漏」——提交后复核确认：字段与提交前回读清单逐项一致、无纰漏（本轮记录即该次复核的落盘）。
+- **TapeOut 线至此全部完结**：合约部署核验 ✓、流片 26.2.419 ✓、视频上线 ✓、官方表单已交 ✓。后续只等官方评审/公布结果，无我方待办（可选加分项 DeWEB 发布、主网全环实跑未做，不影响已交件）。
