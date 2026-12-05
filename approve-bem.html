@@ -3,50 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>授权 BEM 给 TapeOut 晶体管合约</title>
+<title>TapeOut 流片辅助：授权 BEM + 铸造 NAND</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.7; }
-  button { font-size: 18px; padding: 12px 28px; border-radius: 10px; border: 0; background: #1a7f37; color: #fff; cursor: pointer; }
+  button { font-size: 18px; padding: 12px 28px; border-radius: 10px; border: 0; background: #1a7f37; color: #fff; cursor: pointer; margin: 6px 0; }
+  button.blue { background: #0969da; }
   button:disabled { background: #999; }
   #status { margin-top: 18px; white-space: pre-wrap; word-break: break-all; }
   code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; }
 </style>
 </head>
 <body>
-<h2>给 TapeOut 授权 BEM（一次性小工具）</h2>
-<p>用途：把 <b>0.1 BEM</b> 的额度授权给 #419 Lingxi 的晶体管合约，让它能扣 0.01 BEM 的铸造协议费。这是 TapeOut 官网流片流程缺失的一步，授权本身不花 BEM，只花一点点 OKB 手续费。</p>
-<p>授权对象（晶体管合约）：<code>0x92dfda52386386be40efd7becb545139372c7139</code></p>
-<button id="go">连接钱包并授权 0.1 BEM</button>
+<h2>TapeOut 流片辅助小工具</h2>
+<p>官网流片有个 bug：铸造晶体管时它硬塞了 OKB 进去，合约不收、直接失败。这里手动补上两步，绕开这个 bug。</p>
+
+<h3>第 1 步：授权 BEM（已做过可跳过）</h3>
+<p>把 0.1 BEM 额度授权给 #419 Lingxi 晶体管合约，它才能扣 0.01 BEM 铸造协议费。</p>
+<button id="approve">连接钱包并授权 0.1 BEM</button>
+
+<h3>第 2 步：铸造 484 个 NAND</h3>
+<p>以 0 OKB 发起铸造，合约自动扣 0.01 BEM 协议费，铸出 484 个 NAND 晶体管到你的钱包。之后回官网画布点「流片上链」，它发现晶体管够了，会直接走流片那一步。</p>
+<button id="mint" class="blue">铸造 484 个 NAND</button>
+
 <div id="status">等待操作…</div>
+
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
 const BEM = "0x60e62efa9405d6873c5deabd4e6cc91c25363952";
-const SPENDER = "0x92dfda52386386be40efd7becb545139372c7139";
-const AMOUNT = 10000000n; // 0.1 BEM (8 decimals)
+const TRANSISTORS = "0x92dfda52386386be40efd7becb545139372c7139";
+const APPROVE_AMOUNT = 10000000n; // 0.1 BEM (8 decimals)
 const status = (t) => { document.getElementById('status').textContent = t; };
-document.getElementById('go').onclick = async () => {
+
+async function getSigner() {
+  if (!window.ethereum) { status('没检测到钱包插件，请用装了 OKX 钱包的 Chrome 打开本页。'); throw new Error('no wallet'); }
+  const provider = new ethers.BrowserProvider(window.ethereum);
+  await provider.send('eth_requestAccounts', []);
+  const net = await provider.getNetwork();
+  if (net.chainId !== 196n) {
+    status('当前网络不是 X Layer，正在请求切换…');
+    await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xc4' }] });
+  }
+  return provider.getSigner();
+}
+
+document.getElementById('approve').onclick = async () => {
   try {
-    if (!window.ethereum) { status('没检测到钱包插件，请用装了 OKX 钱包的 Chrome 打开本页。'); return; }
-    const provider = new ethers.BrowserProvider(window.ethereum);
-    await provider.send('eth_requestAccounts', []);
-    const net = await provider.getNetwork();
-    if (net.chainId !== 196n) {
-      status('当前网络不是 X Layer，正在请求切换…');
-      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xc4' }] });
-    }
-    const signer = await provider.getSigner();
+    const signer = await getSigner();
     const addr = await signer.getAddress();
     const bem = new ethers.Contract(BEM, ['function allowance(address,address) view returns (uint256)', 'function approve(address,uint256) returns (bool)'], signer);
-    const before = await bem.allowance(addr, SPENDER);
+    const before = await bem.allowance(addr, TRANSISTORS);
     status('当前钱包：' + addr + '\n当前已有额度：' + ethers.formatUnits(before, 8) + ' BEM\n正在等待你在钱包里确认授权…');
-    const tx = await bem.approve(SPENDER, AMOUNT);
+    const tx = await bem.approve(TRANSISTORS, APPROVE_AMOUNT);
     status('授权交易已发出，等待上链…\n交易号：' + tx.hash);
     await tx.wait();
-    const after = await bem.allowance(addr, SPENDER);
-    status('✅ 授权成功！现在额度是 ' + ethers.formatUnits(after, 8) + ' BEM。\n回到 TapeOut 画布，重新点「流片上链」即可。');
-  } catch (e) {
-    status('出错了：' + (e.shortMessage || e.message || e));
-  }
+    const after = await bem.allowance(addr, TRANSISTORS);
+    status('✅ 授权成功！现在额度是 ' + ethers.formatUnits(after, 8) + ' BEM。\n接着点第 2 步的蓝色按钮铸造 NAND。');
+  } catch (e) { status('出错了：' + (e.shortMessage || e.message || e)); }
+};
+
+document.getElementById('mint').onclick = async () => {
+  try {
+    const signer = await getSigner();
+    const addr = await signer.getAddress();
+    const tr = new ethers.Contract(TRANSISTORS, ['function mint(uint256,uint256) payable', 'function balanceOf(address,uint256) view returns (uint256)'], signer);
+    const before = await tr.balanceOf(addr, 0);
+    status('当前钱包：' + addr + '\n现有 NAND：' + before.toString() + ' 个\n正在等待你在钱包里确认铸造（金额应为 0 OKB，只另扣 0.01 BEM 协议费）…');
+    const tx = await tr.mint(0, 484, { value: 0 });
+    status('铸造交易已发出，等待上链…\n交易号：' + tx.hash);
+    await tx.wait();
+    const after = await tr.balanceOf(addr, 0);
+    status('✅ 铸造成功！现在有 ' + after.toString() + ' 个 NAND。\n回到 TapeOut 画布，重新点「流片上链」，这次会直接走流片（0.0013 OKB）。');
+  } catch (e) { status('出错了：' + (e.shortMessage || e.message || e)); }
 };
 </script>
 </body>
