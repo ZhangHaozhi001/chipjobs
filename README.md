@@ -70,9 +70,12 @@ node scripts/build-deweb.js    # M3: self-contained DeWEB bundle -> dist-deweb/
 ## Status / 状态
 
 M1–M4 complete. Escrow deployed to X Layer mainnet and demo circuit taped out
-(2026-12-05, see "Live on mainnet" above). Remaining: publish the DeWEB bundle
-on-chain (optional), record the ≤3 min demo video, and submit the TapeOut
-Accelerate form before **2026-12-07 23:59 UTC**.
+(2026-12-05, see "Live on mainnet" above). Demo video published
+(https://youtu.be/G4kxDNsNdH8) and the TapeOut Accelerate form was submitted
+on 2026-12-05, ahead of the **2026-12-07 23:59 UTC** deadline. Remaining
+(optional): publish the DeWEB bundle on-chain. Note: the escrow's mainnet
+post → claim loop has not been executed yet (bountyCount = 0); the full loop
+is verified locally against interface-identical mocks (see Key facts above).
 
 ## License
 

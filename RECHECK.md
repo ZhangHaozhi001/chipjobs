@@ -397,3 +397,47 @@ circuit 行与录演示视频。
 - 字段终核（13 项，与提交前逐项回读一致）：Full Name = Zhang Haozhi / Nationality = China / Project name = ChipJobs / Logo = logo-256.png（256×256，已上传成功）/ Telegram handle = @ZhangHaozhi / Project X Account = @0xMogul / Team contact email = 022888@gmail.com / Team size = 1 / 团队背景长文本（完整，无截断）/ 电梯介绍长文本（完整，无截断）/ GitHub = https://github.com/ZhangHaozhi001/chipjobs / Demo Video = https://youtu.be/G4kxDNsNdH8 / Website = https://zhanghaozhi001.github.io/chipjobs/tapekit-site/ 。
 - 用户在提交前问「检查了吗，别有纰漏」——提交后复核确认：字段与提交前回读清单逐项一致、无纰漏（本轮记录即该次复核的落盘）。
 - **TapeOut 线至此全部完结**：合约部署核验 ✓、流片 26.2.419 ✓、视频上线 ✓、官方表单已交 ✓。后续只等官方评审/公布结果，无我方待办（可选加分项 DeWEB 发布、主网全环实跑未做，不影响已交件）。
+
+---
+
+## 第 11 轮（2026-12-05 22:4x，提交后深度复检：评委视角逐项实测）
+
+背景：表单已于第 10 轮提交，本轮以评委身份从公开面逐项实测，不引用旧轮结论充数。
+
+### 1. 外链可达性（curl -L 实测，经出口代理）
+
+| 链接 | 结果 |
+|---|---|
+| https://zhanghaozhi001.github.io/chipjobs/tapekit-site/ | **200**，text/html，4,736 B |
+| https://zhanghaozhi001.github.io/chipjobs/（根） | **200**，跳转页（「Redirecting to the ChipJobs app」实测渲染） |
+| https://github.com/ZhangHaozhi001/chipjobs | **200** |
+| https://youtu.be/G4kxDNsNdH8 | **200**（1 次跳转至 watch 页）；标题实测「ChipJobs — Circuit-Design Bounties on TapeOut, Settled by On-Chain Proof」，描述含站点/合约 `0x1104969465cfEe9d874aCd997D4a4B3E78986dab`/电路 26.2.419，与提交包一致 ✓ |
+| logo-256.png（仓库 raw，master） | **200**，image/png，14,224 B ✓ |
+| logo-256.png（gh-pages 根路径 …/chipjobs/logo-256.png） | **404** ⚠️ —— 表单是直接上传文件、不受影响；但自然 URL 打不开，本轮已补发 gh-pages（见第 5 节） |
+
+### 2. 站点页面与内链
+
+- 页面实抓渲染正常：标题、95%/5% 文案、Post/Claim 表单、How it works（submitAndClaim / cpuAt / ownerOf / 全额退款）全在。
+- 页面内链接逐个点验：外链 tapeout.net 1 个；模块相对路径按 gh-pages 实际结构逐个实测——`tapekit-site/app.js` 200、`data/escrow-read.js` 200（1,774 B）、`data/tapeout-data.js` 200、`data/escrow-write.js` 200、`tapekit-site/tapekit-adapter.js` 200、`tapekit-site/tapeout-flow.js` 200，`../data/…` 拼接正确、无断链。（注：本轮一度按错误猜测路径 `tapekit-site/data/…` 测出 404，核对 gh-pages 树后确认是探测路径错、非站点问题。）
+
+### 3. 文案声称 vs 代码/测试对账
+
+- **「测试 12/12」**：本轮实跑 `npm test` —— tests 12 / pass 12 / fail 0 ✓（含 95/5 放款、他人电路 revert、不存在电路 revert、错处理器 revert、anyCpu、过期全退+防双领、仅发单人可取消、向不存在处理器发单 revert、站点模块全旅程等）。
+- **合约功能**：`contracts/ChipJobsEscrow.sol` 逐项实读——`postBounty`（payable 锁 OKB、校验截止与处理器存在）、`verifyCircuit`（factory.cpuAt → isCPU → ownerOf == 提交者）、`submitAndClaim`（验真后即时放款）、`refundExpired`（到期全额退）、`cancel`（仅 poster、全额退），与 §2 声称逐项对上 ✓。
+- **95%/5% 分账**：源码 `FEE_BPS = 500`、`BPS = 10_000`，`fee = reward * FEE_BPS / BPS`、`payout = reward - fee` —— 95/5 属实 ✓；链上 FEE_BPS() 实读 0x1f4 = 500 互证 ✓。
+
+### 4. 合约链上复核（rpc.xlayer.tech，curl JSON-RPC 直读）
+
+- `eth_getCode(0x1104969465cfEe9d874aCd997D4a4B3E78986dab)` → 非空运行时字节码（0x6080604052…）✓ 地址确为已部署合约。
+- `factory()` → `0x1f09daefa827f02cbb40967cc91b259763760761` ✓；`feeRecipient()` → `0x333333386231bad0d5c1819205adeaf3c62df7da` ✓；`FEE_BPS()` → 500 ✓；`bountyCount()` → **0**（与已知短板一致）。
+
+### 5. 发现与修复
+
+- ⚠️ **中：站点默认打开（无 `?escrow=` 参数）显示过时文案**——app.js 无参数时悬赏板写「mainnet deployment is a pending user-wallet step」、发单/领单按钮置灰，与「合约已部署」的提交事实矛盾；而已交表单里的 Website 字段正是无参数链接，评委点开第一眼即中招。**已修**：app.js 默认 escrow = 已部署地址 `0x1104969465cfEe9d874aCd997D4a4B3E78986dab`（参数仍可覆盖），过时文案改为中性提示；src 与 dist-deweb 同步修改、manifest 重算（7/7 哈希校验通过）；改后重跑 `npm test` 仍 12/12；master 与 gh-pages 均已推送、线上复验通过。
+- ⚠️ **低：README Status 过时**——仍写「Remaining: record the demo video, and submit the form」，与视频已上线、表单已交的事实不符。**已修**：Status 改为已提交口径，并明写主网发单→领单全环未实跑（bountyCount=0）。
+- ⚠️ **低：gh-pages 根路径无 logo-256.png**（自然 URL 404）。**已修**：补发到 gh-pages 根目录，线上复验 200。
+- **已知短板披露口径复核**：提交包 §2 明写 write paths 经 interface-identical local mocks 验证；README Key facts 明写 bounty loop 仅本地验证、部署与流片才是真主网交易——披露还在、未被美化 ✓。主网全环未实跑属已交表单内容与链上状态，无法事后修改，只能记录（补跑须号主签名，见第 8 轮口径）。
+
+### 第 11 轮结论
+
+公开面全部实测通过：五大外链 200、站点内链无断、测试 12/12 本轮实跑、合约功能与 95/5 与源码+链上双对账、短板披露未美化。本轮修掉 3 处（1 中 2 低），均为仓库/站点侧可改项；已交表单内容本身无错、无可改项。

@@ -11,13 +11,13 @@ const log = (m) => { $('log').textContent = ($('log').textContent === '—' ? ''
 const env = detectEnvironment();
 $('env-pill').textContent = `environment: ${env.mode}${env.underKernel ? ' (TapeKit kernel)' : ''}`;
 
-const escrowAddr = new URLSearchParams(location.search).get('escrow');
+const DEFAULT_ESCROW = '0x1104969465cfEe9d874aCd997D4a4B3E78986dab'; // ChipJobsEscrow, deployed on X Layer mainnet 2026-12-05
+const escrowAddr = new URLSearchParams(location.search).get('escrow') || DEFAULT_ESCROW;
 let account = null;
 
 async function refreshBoard() {
   if (!escrowAddr) {
-    $('board').innerHTML = 'Escrow contract is compiled and locally verified; mainnet deployment is a pending user-wallet step. ' +
-      'Open this page with <span class="mono">?escrow=0x…</span> after deployment to read the live board.';
+    $('board').innerHTML = 'No escrow address configured. Open this page with <span class="mono">?escrow=0x…</span> to read the live board.';
     return;
   }
   const bounties = await listBounties(escrowAddr);
