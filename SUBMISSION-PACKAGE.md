@@ -78,7 +78,7 @@ until deployment).
 | Escrow contract (X Layer mainnet) | `0x1104969465cfEe9d874aCd997D4a4B3E78986dab` (deployed 2026-12-05 by owner wallet `0x333333386231bad0d5c1819205adeaf3c62df7da`; on-chain verified: factory / feeRecipient / FEE_BPS=500 — see RECHECK round 4; live board: https://zhanghaozhi001.github.io/chipjobs/tapekit-site/?escrow=0x1104969465cfEe9d874aCd997D4a4B3E78986dab) |
 | Demo circuit | TapeOut (X Layer): CPU #419 Lingxi (0xf70d324da8c1c4cb0de3ff147e53e7e9db543c4e), circuit ID **26.2.419** — 8-bit comparator cmp8, 484 NAND gates, taped out 2026-12-05 |
 | Code repository | https://github.com/ZhangHaozhi001/chipjobs (public, first pushed 2026-11-18, latest push 2026-12-05) |
-| Demo video (≤3 min) | ⟦USER: upload URL — script below⟧ |
+| Demo video (≤3 min) | ⟦USER: upload URL — script below⟧ (video file produced 2026-12-05: `demo-video.mp4` in repo root — 165 s, 1920×1080, English captions burned in, follows §5; only the upload + URL backfill remains) |
 
 ## 5. Demo video script (≤3:00, shoot after deployment + tape-out)
 
