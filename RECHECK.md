@@ -384,3 +384,9 @@ circuit 行与录演示视频。
 ### 离可提交还差什么（一句话）
 
 材料侧只剩两件号主动作：①把 demo-video.mp4 上传拿 URL 回填 §4；②用 Google 登录打开官方表单、按 §1–§4 粘贴提交（顺带逐字段终核）——其余（合约、电路、站点、仓库、查重、视频成片）本轮全部实测闭环；可选加分：DeWEB tape:// 发布、主网发单→领单全环实跑（各须号主签名）。
+
+## 第 9 轮（2026-12-05 19:4x，视频上传回填）
+
+- 视频已上传：号主本人于 2026-12-05 将 demo-video.mp4 上传 YouTube，正式链接 https://youtu.be/G4kxDNsNdH8（已去掉分享参数 si 的干净版）。
+- 链接核验：经出口代理 curl -m 120 打开该链接，HTTP 200，页面标题实测为「ChipJobs — Circuit-Design Bounties on TapeOut, Settled by On-Chain Proof - YouTube」，与预期标题一字不差；未登录状态可打开，公开访问成立。
+- 本轮改动：SUBMISSION-PACKAGE.md §4 视频行占位回填为上述链接（附核验注记）；本 RECHECK 第 9 轮。其余文件未动；官方表单尚未提交（仍待号主 Google 登录逐字段终核后粘贴提交）。
