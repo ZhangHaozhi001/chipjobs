@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>授权 BEM 给 TapeOut 晶体管合约</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.7; }
+  button { font-size: 18px; padding: 12px 28px; border-radius: 10px; border: 0; background: #1a7f37; color: #fff; cursor: pointer; }
+  button:disabled { background: #999; }
+  #status { margin-top: 18px; white-space: pre-wrap; word-break: break-all; }
+  code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h2>给 TapeOut 授权 BEM（一次性小工具）</h2>
+<p>用途：把 <b>0.1 BEM</b> 的额度授权给 #419 Lingxi 的晶体管合约，让它能扣 0.01 BEM 的铸造协议费。这是 TapeOut 官网流片流程缺失的一步，授权本身不花 BEM，只花一点点 OKB 手续费。</p>
+<p>授权对象（晶体管合约）：<code>0x92dfda52386386be40efd7becb545139372c7139</code></p>
+<button id="go">连接钱包并授权 0.1 BEM</button>
+<div id="status">等待操作…</div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const BEM = "0x60e62efa9405d6873c5deabd4e6cc91c25363952";
+const SPENDER = "0x92dfda52386386be40efd7becb545139372c7139";
+const AMOUNT = 10000000n; // 0.1 BEM (8 decimals)
+const status = (t) => { document.getElementById('status').textContent = t; };
+document.getElementById('go').onclick = async () => {
+  try {
+    if (!window.ethereum) { status('没检测到钱包插件，请用装了 OKX 钱包的 Chrome 打开本页。'); return; }
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    await provider.send('eth_requestAccounts', []);
+    const net = await provider.getNetwork();
+    if (net.chainId !== 196n) {
+      status('当前网络不是 X Layer，正在请求切换…');
+      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0xc4' }] });
+    }
+    const signer = await provider.getSigner();
+    const addr = await signer.getAddress();
+    const bem = new ethers.Contract(BEM, ['function allowance(address,address) view returns (uint256)', 'function approve(address,uint256) returns (bool)'], signer);
+    const before = await bem.allowance(addr, SPENDER);
+    status('当前钱包：' + addr + '\n当前已有额度：' + ethers.formatUnits(before, 8) + ' BEM\n正在等待你在钱包里确认授权…');
+    const tx = await bem.approve(SPENDER, AMOUNT);
+    status('授权交易已发出，等待上链…\n交易号：' + tx.hash);
+    await tx.wait();
+    const after = await bem.allowance(addr, SPENDER);
+    status('✅ 授权成功！现在额度是 ' + ethers.formatUnits(after, 8) + ' BEM。\n回到 TapeOut 画布，重新点「流片上链」即可。');
+  } catch (e) {
+    status('出错了：' + (e.shortMessage || e.message || e));
+  }
+};
+</script>
+</body>
+</html>
