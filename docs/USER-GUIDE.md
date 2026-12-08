@@ -22,11 +22,11 @@
    / 在悬赏板挑单，记下处理器要求与截止时间。
 2. **Tape out** — open tapeout.net with the *same wallet you will claim with*,
    build the circuit on the required processor (samples in the canvas can be a
-   starting point), and sign the tape-out. The circuit NFT (#ID) lands in your wallet.
-   / 流片：在 tapeout.net 用**将来认领用的同一钱包**，在指定处理器上搭电路并签名流片，电路 NFT（#ID）进你的钱包。
-3. **Claim** — back in ChipJobs, enter bounty #, processor index and circuit #ID.
-   The contract checks `ownerOf(#ID) == your address` and pays you instantly.
-   / 认领：回 ChipJobs 填悬赏号、处理器编号、电路 #ID；合约校验归属后立即付款。
+   starting point), and sign the tape-out. The circuit NFT (with its circuit ID) lands in your wallet.
+   / 流片：在 tapeout.net 用**将来认领用的同一钱包**，在指定处理器上搭电路并签名流片，电路 NFT（带电路 ID）进你的钱包。
+3. **Claim** — back in ChipJobs, enter bounty number, processor index and circuit ID.
+   The contract checks `ownerOf(circuit ID) == your address` and pays you instantly.
+   / 认领：回 ChipJobs 填悬赏号、处理器编号、电路 ID；合约校验归属后立即付款。
 4. **One shot per circuit state** — if you transfer the circuit NFT away before
    claiming, the check fails; claim first, then do what you like with it.
    / 注意：认领前转走电路 NFT 会导致校验失败；先认领，再处置。

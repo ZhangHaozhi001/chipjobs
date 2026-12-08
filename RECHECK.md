@@ -441,3 +441,49 @@ circuit 行与录演示视频。
 ### 第 11 轮结论
 
 公开面全部实测通过：五大外链 200、站点内链无断、测试 12/12 本轮实跑、合约功能与 95/5 与源码+链上双对账、短板披露未美化。本轮修掉 3 处（1 中 2 低），均为仓库/站点侧可改项；已交表单内容本身无错、无可改项。
+
+---
+
+## 第 12 轮（2026-12-09 06:1x，文案角度：全站措辞清扫）
+
+通读站点全部页面（index.html / app.js / tapeout-flow.js）+ README + docs/USER-GUIDE.md，挑错与过时表述，当场改：
+
+1. **「#ID」旧措辞清扫**（第 8 轮已把提交包与 README 英文的「#ID」改成「circuit ID」，但站点与指南漏改）：index.html 表单标签「Circuit #ID minted to you」、tapeout-flow.js 两条用户指引 + 一条报错文案、README 中文「电路 #ID」、USER-GUIDE 中英共 5 处——全部统一为「circuit ID / 电路 ID」。
+2. **app.js 过时分支文案**：连钱包日志里还留着「escrow not deployed yet — writes stay disabled」的条件文案——自第 11 轮默认 escrow 写死已部署地址后该分支永假、属误导残留，已删，日志只报连接地址。
+3. **领单日志含糊表述**：「if the circuit is yours, the payout is already on its way」改为准确口径「ownership verified on-chain; the payout was sent in this transaction」（合约验真与放款在同一笔交易内完成，不存在「在路上」）。
+4. 夸大表述复核：站点首段「pays out automatically — 95% / 5%」「No screenshots as proof, no disputes」与合约行为一致；全文无任何暗示主网发单→领单已实跑的句子，悬赏板空板文案为中性「No bounties yet — post the first one.」✓ 未动。
+- 改后 `npm test` 12/12 全过。
+
+## 第 13 轮（2026-12-09 06:2x，链上信息角度：关键事实逐字对账）
+
+方法：curl JSON-RPC 直读（rpc.xlayer.tech；eth_getCode 另经 xlayer.drpc.org 双端点互证），不引用旧轮结论。
+
+| 核对项 | 任务书关键事实 | 链上实读 | 结论 |
+|---|---|---|---|
+| ChipJobsEscrow | `0x1104969465cfEe9d874aCd997D4a4B3E78986dab` | eth_getCode 非空（5,109 B 运行时码，双端点一致） | ✓ |
+| escrow.factory() | `0x1f09daefa827f02cbb40967cc91b259763760761` | 同左 | ✓ |
+| escrow.feeRecipient() | （项目钱包 `0x3333…f7da`） | `0x333333386231bad0d5c1819205adeaf3c62df7da` | ✓ |
+| escrow.FEE_BPS() | 500 | 0x1f4 = 500 | ✓ |
+| escrow.bountyCount() | 0（已知短板） | 0 | ✓ 短板属实、未变 |
+| CPU #419 合约 | `0xf70d324da8c1c4cb0de3ff147e53e7e9db543c4e` | eth_getCode 非空（代理 295 B） | ✓ |
+| CPU #419.ownerOf(26) | 电路 26.2.419 归项目钱包 | `0x3333…f7da` | ✓ |
+| CPU #419.transistors() | `0x92dfda52386386be40efd7becb545139372c7139` | 同左，一字不差 | ✓ |
+| 晶体管合约本体 | 同上 | eth_getCode 非空（代理 295 B，双端点一致） | ✓ |
+
+- 站点/README/提交包内出现的地址逐个 grep 对照：escrow、factory、CPU #419、26.2.419、视频链接与关键事实**全部一字不差**，无错位、无旧地址残留。
+- **发现缺口**：站点与 README 此前**没有任何 X Layer 浏览器链接**，评委无法一键验约。本轮先验证链接格式：OKLink `https://www.oklink.com/x-layer/address/<地址>` 实测 301 跳转到其规范路径 `/x-layer/evm/address/<地址>`，路由成立；修复动作并入第 15 轮（评委视角）。
+
+## 第 14 轮（2026-12-09 06:2x，可达性角度：全链接实测）
+
+curl -L（经出口代理、大超时）逐个实测，**13/13 全部 HTTP 200**：
+站点主页、站点根路径（跳转页）、app.js、data/escrow-read.js、data/tapeout-data.js、data/escrow-write.js、cmp8.blif、deploy.html、approve-bem.html、logo-256.png、GitHub 仓库、演示视频 https://youtu.be/G4kxDNsNdH8 、tapeout.net。
+（注：OKLink 地址页为纯 JS 渲染，文本抓取无内容属其常态，HTTP 层 301→规范路径已证路由有效，不作断链论。）
+
+## 第 15 轮（2026-12-09 06:3x，评委视角通读：补证据锚点 + 可读性）
+
+以评委身份打开站点：此前首页只有功能表单，**没有任何已部署证据**——合约地址、演示电路、视频、源码全要评委自己去 README 找。本轮当场改：
+
+1. **index.html 新增「Live on X Layer mainnet」卡片**（置于功能区之前）：escrow 地址 + OKLink 链接、演示电路（#419 Lingxi 合约 + OKLink、电路 ID 26.2.419、晶体管合约 + OKLink）、演示视频与 GitHub 源码链接；并在卡片内**如实写明短板**：「No bounty has been posted on mainnet yet (bountyCount = 0), so the post → claim loop has not been run on mainnet — it is verified locally against interface-identical mocks (12/12 tests)」。未把文案改成「已实跑」口径。
+2. **悬赏板金额可读性**：原表头「Reward (wei)」直接展示 wei 原始大数，评委无法直读；app.js 新增 fmtOkb（BigInt 精确换算），表头改「Reward (OKB)」。
+3. **README「Live on mainnet」块补 OKLink 链接**（escrow 与 CPU #419 合约各一），与站点口径一致。
+4. 同步：dist-deweb 重建（manifest 7/7 哈希复验通过；构建脚本误删的 dist-deweb/approve-bem.html 已从 git 恢复）；`npm test` 改后重跑 12/12。

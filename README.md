@@ -11,7 +11,7 @@ the deadline. Circuit-as-deliverable, proof-as-settlement: no screenshots, no di
 
 **中文** · ChipJobs 是建在 TapeOut 协议（X Layer）上的小型数字电路设计悬赏市场。
 需求方把 OKB 赏金锁进托管合约（任务如 8 位比较器、售货机控制器、CRC 校验器）；
-设计者在 TapeOut 现有处理器上流片，提交（处理器编号，电路 #ID）后，合约**在链上校验**
+设计者在 TapeOut 现有处理器上流片，提交（处理器编号，电路 ID）后，合约**在链上校验**
 电路存在且归提交者所有，通过即自动放款：**设计者 95%，平台抽成 5%**；
 超时无人达标则全额退款。电路即交付物、链上验真即结算。
 
@@ -49,9 +49,12 @@ demo tape-out below are real X Layer mainnet transactions.
 
 **Live on mainnet (2026-12-05)** · Escrow contract:
 `0x1104969465cfEe9d874aCd997D4a4B3E78986dab` (factory / feeRecipient /
-FEE_BPS = 500 verified on-chain) · Demo circuit: 8-bit comparator (cmp8,
+FEE_BPS = 500 verified on-chain;
+[OKLink](https://www.oklink.com/x-layer/address/0x1104969465cfEe9d874aCd997D4a4B3E78986dab)) · Demo circuit: 8-bit comparator (cmp8,
 484 NAND gates) taped out on processor **#419 Lingxi**, circuit ID
-**26.2.419**, owned by the project wallet · App:
+**26.2.419**, owned by the project wallet (processor contract
+`0xf70d324da8c1c4cb0de3ff147e53e7e9db543c4e`,
+[OKLink](https://www.oklink.com/x-layer/address/0xf70d324da8c1c4cb0de3ff147e53e7e9db543c4e)) · App:
 https://zhanghaozhi001.github.io/chipjobs/tapekit-site/
 
 ## Run it / 跑起来

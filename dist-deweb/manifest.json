@@ -20,13 +20,13 @@
     },
     {
       "path": "tapekit-site/app.js",
-      "bytes": 4990,
-      "sha256": "92e928e4f9ed6f884a5d50892161393024962b89f2c3f10119e086c96972accf"
+      "bytes": 5120,
+      "sha256": "a3a3c2e3d06deeecf3df44cc142237e2daa9b8718979b3295e536784ce288858"
     },
     {
       "path": "tapekit-site/index.html",
-      "bytes": 4736,
-      "sha256": "d6e023ea6658acb5a299bca42e3eede4e9304c3875397ec1aed66a26f014e47a"
+      "bytes": 6244,
+      "sha256": "929b1204fc6572ca5f817ffdefaaf5656c81fbbb0a499efd26b48ced38e48717"
     },
     {
       "path": "tapekit-site/tapekit-adapter.js",
@@ -35,8 +35,8 @@
     },
     {
       "path": "tapekit-site/tapeout-flow.js",
-      "bytes": 2255,
-      "sha256": "5ad8f9238adb5fdd9a25f28a16872993f023d61c245323d1bacec3aa3a579b4a"
+      "bytes": 2267,
+      "sha256": "a6584ffdfdcce8e06714ca2c9cca7e18442883df48f653b546597d4a49069c4e"
     }
   ]
 }

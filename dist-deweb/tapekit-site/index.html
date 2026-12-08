@@ -31,6 +31,24 @@
      <span class="mono" id="acct"></span></p>
 
   <div class="card">
+    <h2>Live on X Layer mainnet</h2>
+    <p>Escrow contract: <span class="mono">0x1104969465cfEe9d874aCd997D4a4B3E78986dab</span>
+       (<a href="https://www.oklink.com/x-layer/address/0x1104969465cfEe9d874aCd997D4a4B3E78986dab" target="_blank" rel="noopener">view on OKLink</a>)</p>
+    <p>Demo circuit: 8-bit comparator taped out on processor <strong>#419 Lingxi</strong>
+       (contract <span class="mono">0xf70d324da8c1c4cb0de3ff147e53e7e9db543c4e</span>,
+       <a href="https://www.oklink.com/x-layer/address/0xf70d324da8c1c4cb0de3ff147e53e7e9db543c4e" target="_blank" rel="noopener">OKLink</a>),
+       circuit ID <strong>26.2.419</strong>; transistors contract
+       <span class="mono">0x92dfda52386386be40efd7becb545139372c7139</span>
+       (<a href="https://www.oklink.com/x-layer/address/0x92dfda52386386be40efd7becb545139372c7139" target="_blank" rel="noopener">OKLink</a>).</p>
+    <p class="muted">Honest status: the escrow deployment and the demo tape-out above are real
+       mainnet transactions. No bounty has been posted on mainnet yet (bountyCount = 0), so the
+       post &rarr; claim loop has not been run on mainnet &mdash; it is verified locally against
+       interface-identical mocks (12/12 tests in the repo).</p>
+    <p><a href="https://youtu.be/G4kxDNsNdH8" target="_blank" rel="noopener">Demo video (YouTube)</a>
+       &middot; <a href="https://github.com/ZhangHaozhi001/chipjobs" target="_blank" rel="noopener">Source code (GitHub)</a></p>
+  </div>
+
+  <div class="card">
     <h2>TapeOut processors (live from X Layer mainnet)</h2>
     <div id="processors" class="muted">loading…</div>
   </div>
@@ -63,7 +81,7 @@
       <input id="c-id" type="number" min="0" step="1" placeholder="0">
       <label>Processor index used</label>
       <input id="c-cpu" type="number" min="0" step="1" placeholder="0">
-      <label>Circuit #ID minted to you</label>
+      <label>Circuit ID minted to you</label>
       <input id="c-circuit" type="number" min="1" step="1" placeholder="1">
       <p><button id="btn-claim" disabled>Submit &amp; claim (verifies on-chain)</button></p>
       <div id="claim-help" class="muted"></div>

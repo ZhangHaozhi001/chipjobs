@@ -6,6 +6,7 @@ import { tapeoutEntryFor, parseClaimInput } from './tapeout-flow.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtOkb = (wei) => { const v = BigInt(wei); const w = v / 10n ** 18n; const f = (v % 10n ** 18n).toString().padStart(18, '0').replace(/0+$/, ''); return f ? `${w}.${f}` : `${w}`; };
 const log = (m) => { $('log').textContent = ($('log').textContent === '—' ? '' : $('log').textContent + '\n') + m; };
 
 const env = detectEnvironment();
@@ -23,8 +24,8 @@ async function refreshBoard() {
   const bounties = await listBounties(escrowAddr);
   $('board').innerHTML = bounties.length === 0
     ? 'No bounties yet — post the first one.'
-    : '<table><tr><th>#</th><th>Reward (wei)</th><th>Processor</th><th>Deadline</th><th>Status</th><th></th></tr>' +
-      bounties.map((b) => `<tr><td>${b.id}</td><td>${b.reward}</td><td>${b.anyCpu ? 'any' : b.cpuIndex}</td>` +
+    : '<table><tr><th>#</th><th>Reward (OKB)</th><th>Processor</th><th>Deadline</th><th>Status</th><th></th></tr>' +
+      bounties.map((b) => `<tr><td>${b.id}</td><td>${fmtOkb(b.reward)}</td><td>${b.anyCpu ? 'any' : b.cpuIndex}</td>` +
         `<td>${new Date(b.deadline * 1000).toISOString()}</td><td>${b.status}</td>` +
         `<td>${b.status === 'Open' && Date.now() / 1000 >= b.deadline ? `<button data-refund="${b.id}">Refund</button>` : ''}</td></tr>`).join('') +
       '</table>';
@@ -58,7 +59,7 @@ $('btn-connect').onclick = async () => {
     $('acct').textContent = account;
     $('btn-post').disabled = !escrowAddr;
     $('btn-claim').disabled = !escrowAddr;
-    log('wallet connected: ' + account + (escrowAddr ? '' : ' (escrow not deployed yet — writes stay disabled)'));
+    log('wallet connected: ' + account);
   } catch (e) { log('connect failed: ' + e.message); }
 };
 
@@ -95,7 +96,7 @@ $('btn-claim').onclick = async () => {
     const hash = await write.submitAndClaim(getWallet(), escrowAddr, {
       from: account, id: Number($('c-id').value), cpuIndex: parsed.cpuIndex, circuitId: parsed.circuitId,
     });
-    log(`claim tx: ${hash} — if the circuit is yours, the payout is already on its way.`);
+    log(`claim tx: ${hash} — ownership verified on-chain; the payout was sent in this transaction.`);
     await refreshBoard();
   } catch (e) { log('claim failed: ' + e.message); }
 };
