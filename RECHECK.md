@@ -487,3 +487,17 @@ curl -L（经出口代理、大超时）逐个实测，**13/13 全部 HTTP 200**
 2. **悬赏板金额可读性**：原表头「Reward (wei)」直接展示 wei 原始大数，评委无法直读；app.js 新增 fmtOkb（BigInt 精确换算），表头改「Reward (OKB)」。
 3. **README「Live on mainnet」块补 OKLink 链接**（escrow 与 CPU #419 合约各一），与站点口径一致。
 4. 同步：dist-deweb 重建（manifest 7/7 哈希复验通过；构建脚本误删的 dist-deweb/approve-bem.html 已从 git 恢复）；`npm test` 改后重跑 12/12。
+
+## 第 16 轮（2026-12-09 06:4x，终轮复核：线上回读 + 全仓夸大表述扫描）
+
+换角度：不看源码、只看评委实际打开的线上页面与全仓文本。
+- 线上回读：gh-pages 推送后实抓线上 index.html / app.js——「Live on X Layer mainnet」卡片、26.2.419、OKLink 链接、fmtOkb、「Reward (OKB)」全部在线上生效；旧「Circuit #ID」与「escrow not deployed yet」线上计数均为 0。再经文本渲染通读整页：卡片渲染正常、诚实短板段落（bountyCount = 0、主网全环未实跑、本地 mock 验证 12/12）位于首屏证据区、措辞未美化。
+- 全仓扫描：对 src/、README、SUBMISSION-PACKAGE、docs/ 扫「executed on mainnet / proven / guaranteed」等夸大词组——零命中（仅有的两处 bountyCount 披露均为「未实跑」口径，README 与站点一致）。
+- 本轮**无新改动**——第 12–15 轮改动经线上回读确认全部生效，迭代收敛。
+
+### 本轮（12–16）推送记录
+- master `3bb3173`（第 12–15 轮改动 + RECHECK 第 12–15 轮），其后本轮 RECHECK 第 16 轮续推。
+- gh-pages `1f6f52f`（站点三文件同步），线上回读通过。
+
+### 剩余短板（如实，未变）
+主网 escrow 发单→领单全环从未实跑、bountyCount = 0，全环仅本地 mock 验证（12/12 测试）。站点与 README 均已明示此口径；补跑须号主钱包签名，不在本轮权限内。
